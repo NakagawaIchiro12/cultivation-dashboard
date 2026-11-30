@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>農業相談会 読み上げ台本（池本さん）</title>
+<style>
+:root{--green:#2e7d32;--green-d:#1b5e20;--ink:#1c2b1e;--paper:#f6f8f3;--gold:#b8892b;--line:#dfe6d8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+     background:var(--paper);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#1b5e20,#2e7d32);
+     color:#fff;padding:16px 20px;border-bottom:4px solid var(--gold);box-shadow:0 3px 14px rgba(0,0,0,.15);}
+header.top h1{font-size:20px;font-weight:900;letter-spacing:.01em;line-height:1.4;}
+header.top p{font-size:13px;color:#d5f2d9;margin-top:5px;font-weight:600;}
+.wrap{max-width:820px;margin:0 auto;padding:20px 18px 120px;}
+.doc-h1{display:none;} /* top md title already in header */
+h2.sec{font-size:21px;font-weight:900;color:var(--green-d);margin:40px 0 6px;
+     padding:10px 16px;background:#eaf3e6;border-left:7px solid var(--gold);border-radius:0 10px 10px 0;}
+h3.subsec{font-size:17px;font-weight:800;color:var(--green-d);margin:26px 0 4px;
+     padding-left:12px;border-left:4px solid var(--green);}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:26px 0;}
+p{font-size:16px;margin:12px 0;}
+/* ふりがな（ルビ）＝親字より小さく・地名で迷わないよう金色で目立たせる */
+ruby{ruby-align:center;}
+rt{font-size:.52em;font-weight:700;color:var(--gold);letter-spacing:.02em;line-height:1;
+   transform:translateY(.1em);}
+.scard-title rt{color:#a9781f;}
+.wrap>p:first-of-type{color:#42513e;}
+ul.pts{list-style:none;margin:12px 0;display:flex;flex-direction:column;gap:8px;}
+ul.pts li{font-size:16px;padding-left:1.4em;position:relative;}
+ul.pts li::before{content:"";position:absolute;left:.2em;top:.62em;width:.5em;height:.5em;border-radius:50%;background:var(--gold);}
+ul.pts li.sub{padding-left:2.6em;font-size:15px;color:#4a5847;}
+ul.pts li.sub::before{left:1.4em;background:var(--green);width:.4em;height:.4em;}
+.note-callout{background:#fbfcf9;border:1px solid var(--line);border-left:5px solid var(--green);
+     border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0;font-size:14.5px;color:#3c4a38;}
+.note-callout p{font-size:14.5px;margin:7px 0;}
+.note-callout strong{color:var(--green-d);}
+/* score / talk cards */
+.scard{background:#fff;border:1px solid var(--line);border-radius:14px;
+     padding:16px 18px;margin:14px 0;box-shadow:0 5px 18px rgba(30,60,25,.06);}
+.scard-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:9px;
+     padding-bottom:9px;border-bottom:1px solid #eef2ea;}
+.scard-no{background:var(--green-d);color:#fff;font-weight:900;font-size:15px;
+     border-radius:8px;padding:3px 12px;min-width:46px;text-align:center;letter-spacing:.02em;}
+.scard-title{font-size:17px;font-weight:900;color:var(--green-d);flex:1;min-width:60%;line-height:1.4;}
+.scard-tag{background:#fbeede;color:var(--gold);font-weight:800;font-size:12px;border-radius:999px;padding:3px 11px;}
+.scard-talk{font-size:16.5px;color:#222c22;font-weight:500;line-height:1.85;}
+.scard-talk strong{color:var(--green-d);font-weight:800;}
+/* table */
+.tbl-wrap{overflow-x:auto;margin:14px 0;-webkit-overflow-scrolling:touch;}
+table{border-collapse:collapse;width:100%;min-width:480px;background:#fff;border-radius:10px;overflow:hidden;
+     box-shadow:0 4px 16px rgba(30,60,25,.06);font-size:14.5px;}
+th,td{border:1px solid #e3eadd;padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7;}
+th{background:#1b5e20;color:#fff;font-weight:800;}
+tr:nth-child(even) td{background:#f7faf5;}
+/* presenter notes fold */
+.notes-fold{margin-top:44px;border-top:3px dashed var(--gold);}
+details.notes{margin-top:16px;background:#f2f4ef;border:1px solid #d9e0d2;border-radius:12px;padding:4px 4px;}
+details.notes>summary{cursor:pointer;list-style:none;padding:14px 18px;font-size:16px;font-weight:900;
+     color:#5a6a55;display:flex;align-items:center;gap:10px;}
+details.notes>summary::-webkit-details-marker{display:none;}
+details.notes>summary::before{content:"▶";font-size:12px;color:var(--gold);transition:transform .2s;}
+details.notes[open]>summary::before{transform:rotate(90deg);}
+.notes-body{padding:6px 18px 22px;color:#5c6a57;font-size:14.5px;}
+.notes-body h2.sec{background:#e7ebe2;color:#4b5a46;border-left-color:#9aa892;font-size:18px;margin-top:26px;}
+.notes-body h3.subsec{color:#5a6a55;border-left-color:#9aa892;}
+.notes-body p{font-size:14.5px;color:#5c6a57;}
+.notes-body ul.pts li{font-size:14.5px;color:#5c6a57;}
+.notes-body .scard{background:#fafbf8;box-shadow:none;}
+.notes-body .note-callout{background:#edf0e9;border-left-color:#9aa892;}
+.notes-body table{font-size:13.5px;}
+.privacy{font-size:12px;color:#8a9784;text-align:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);}
+@media(max-width:600px){
+  header.top h1{font-size:17px;}
+  .wrap{padding:16px 14px 100px;}
+  .scard-title{min-width:100%;font-size:16px;}
+  .scard-talk{font-size:16px;}
+  p{font-size:15.5px;}
+}
+</style>
+</head>
+<body>
+<header class="top"><h1>🎙 農業相談会 台本（ヒアリング版）— 池本 隼さん</h1></header><div class="wrap">
+<p>2026-12-01（火）20:30〜21:00・Google Meet（30分）／ 見出し＝スライドの番号と同じ（S1〜S12・A〜C・K1〜K10・予備X1〜X2）</p>
+<div class="note-callout"><p>イチロウが面談中に手元で読む用。スライド（<code>index.html</code>）はこの台本と同じ番号。<br><strong>今回も基本ヒアリング</strong>（前の回の方の回と同じ作り）。説明は短く、<strong>聞く → 受け止める → 次に聞く</strong> を回す。<br>いちばん大事なのは <strong>S8〜S12「aとbの気持ち」</strong>。答えを先に出さない。池本さんの答えで、後半を <strong>A（a寄り）／B（b寄り）／C（まだ決められない）</strong> に分ける。<br><strong>スライドの動かし方</strong>：→キー・クリック＝次へ／←キー＝戻る（分かれ道から来たページは、来たページへ戻る）／<strong>M キー or「ページを選ぶ」</strong>＝全ページの一覧から選んで飛ぶ／S9・S12では <strong>数字キー1〜3</strong> か箱を押すと A〜C に飛ぶ。A〜Cの最後で「次へ」を押すと K1（後半の共通）へ。最後のK10で止まる。<br>🔤 <strong>読み方</strong>：池本 隼＝いけもと（名の読みは<strong>未確認</strong>。冒頭で確かめる）／東村＝ひがしそん（沖縄県国頭郡）。<br><strong>Meet</strong>：UTAGEの日程に付いているリンク <code>meet.google.com/vad-jzci-ido</code>（11/26 の確認。予約は「農業相談会（B）」の方）。</p></div>
+<hr class="sep">
+<h2 class="sec">🧭 この台本の元にした「イチロウさんの実際の聞き方」</h2>
+<p>前の回の方の回（11/18）でグロックが作った台本の表を、そのまま引き継いでいる（元＝直近5回の録音の書き起こし。聞き違いは直してある）。</p>
+<p><strong>5回に共通する型</strong>＝①呼び方・画面 → ②立場（短く）→ ③進め方の確認 → ④きっかけ（YouTube・いつ頃・ゲームチェンジの動画・印象の言葉）→ ⑤シートの言葉 → ⑥今の条件（面積・何か所・<strong>誰が週どのくらい</strong>・専業か）→ ⑦<strong>これからどうなっていきたいか</strong> → ⑧実績を聞いて<strong>褒める</strong> → ⑨地域の数字 → ⑩<strong>どちらを先に聞きたいか</strong> → ⑪目標は<strong>売上か手元か</strong> → <strong>1反あたりいくら</strong> → ⑫<strong>売り先の全体の売上（パイ）</strong> → 主力・減らす → ⑬3選・感想 → ⑭質問。</p>
+<p><strong>今回の変え方</strong>：前の回の方の回は⑦を「縮小をどう受け止めているか」に広げた。池本さんは<strong>まだ始める前（研修中）</strong>で、悩みは「a（加工＋青果）か b（青果だけ）か」。そこで⑦⑩を <strong>「周りはa・気持ちはb、その気持ちはどこから」→「今どちら寄りか」</strong> の2段に広げて前に出し、そこで後半を分ける。最後は前の回の方の回と同じく <strong>質問（K9）→ 感想フォーム（K10）</strong>。</p>
+<hr class="sep">
+<h2 class="sec">📋 整理シートの原文（そのまま・UTAGE「B86｜相談前シート提出」11/24 20:37 提出）</h2>
+<div class="tbl-wrap"><table><tr><th>設問</th><th>池本さんの回答（原文ママ）</th></tr><tr><td>年齢帯</td><td>25〜29歳</td></tr><tr><td>1年後、どんな状態になっていたいですか？</td><td>現在、パイナップル農家で勉強中です。１年後の目標としては１５０００本～２００００本のパイナップルを植え付けしていたいです。</td></tr><tr><td>今、一番頭を抱えていることは何ですか？</td><td>品種選定（就農の戦略的部分）です。周りからはaのプランを推奨されるが、可能であればbのプランで就農をしたい気持ちがあり、悩んでいる。<br>a. 加工パイン（30t以上）＋青果パイン（1t以上）<br>・メリット ①加工用のパインの畑を開ける費用や植え付けをサポートしていただける。初期費用を抑えることができる。②最低限ではあるが、安定した収入を得ることができる。<br>・デメリット ①加工用のパインは２年間全量工場出荷に縛られる。②面積が必要になる。③お客様に直接おいしいパインを届ける農業がしたいと考えているが、そこに行くまでの時間を要する。<br>b. 青果パインのみ（2t以上）<br>・メリット ①面積が加工用をするより少ない。②直販農家になりたいので、そこにしっかり向かうことができる。<br>・デメリット ①販売先がなく、収入が安定しない。②初期投資がかかる。</td></tr><tr><td>育てたい・育てている作物は何ですか？</td><td>育てたい作物はパイナップルです。</td></tr><tr><td>今の販売状況を教えてください</td><td>現在、就農に向けて準備段階で販売にまでは至っておりません。</td></tr><tr><td>今使える農地はどのくらいですか？</td><td>現在、探している状態です。来年の９月に植え付けできるように目指しています。間に合わなければ、焦らずにもう１年探す予定です。合計３０００～６０００坪を目途に探しています。</td></tr><tr><td>一人でやる予定ですか？家族やスタッフと一緒ですか？</td><td>家族と</td></tr><tr><td>今使える資金はどのくらいですか？</td><td>300万円程です。</td></tr><tr><td>農業でいくら稼ぎたいですか？（年間）</td><td>３年目までには売上1000万円（収入300万～400万円）<br>５年目には売上2000万円（収入600万～800万円）<br>１０年目には売上5000万円（収入1500万～2000万円）<br>厳しいとは思いますが、上記を目標としています。</td></tr><tr><td>畑の都道府県（市区町村まで）</td><td>沖縄県東村</td></tr><tr><td>どのくらい力を注げますか？</td><td>週に50時間ほどであれば、畑の作業及びバックオフィスの作業を行うことができると思います。（体が壊れない範囲で全力でやっていきたいです。）</td></tr><tr><td>今回の30分で、いちばん知りたいこと・決めたいことは？</td><td>就農に向けて品種選定をして、次の一手を決めたいです。</td></tr></table></div>
+<h3 class="subsec">ほかに本人から来た物（LINE・UTAGE）</h3>
+<ul class="pts"><li>11/10 19:46 友だち追加 → 3問の答え＝「就農・販売を準備中」「0 まだ始める前」「動画・特典と相談会の案内」</li><li>11/10 20:36 LINE（本人）＝「動画は非常に勉強になり今後のためになる学びがありました。ありがとうございます！ 申し遅れましたが、沖縄県で新規就農を目指している池本と言います。農業の相談会に申し込みをしようとしましたが、選べる日程がありませんでした。この相談会の受付は終了したのでしょうか？」</li><li>11/11 22:11 こちらから＝日程が埋まっていたので先の日程まで選べるようにした、古い案内が届いてすみません、の返信</li><li>11/11 23:20 予約（農業相談会・B）→ 23:22 本人「早速面談の予約をさせて頂きました。私も当日お会いできること楽しみにしております！」</li><li>11/30 20:00「相談会は明日です」の自動の案内が送られている</li></ul>
+<p><strong>※最初に一言</strong>：池本さんは一度「日程が選べない」と困って LINE をくれた方。冒頭で「日程のことでお手数をおかけしました」と一言あってもよい（言うかはイチロウが決める）。</p>
+<hr class="sep">
+<h2 class="sec">⏱ 30分の目安</h2>
+<div class="tbl-wrap"><table><tr><th>時間</th><th>スライド</th><th>中身</th></tr><tr><td>0〜3分</td><td>S1〜S3</td><td>呼び方・画面・立場・進め方</td></tr><tr><td>3〜5分</td><td>S4</td><td>きっかけ（ゲームチェンジの動画のどこが学びになったか）</td></tr><tr><td>5〜8分</td><td>S5〜S7</td><td>シートの言葉・今の条件・<strong>今の研修</strong></td></tr><tr><td>8〜14分</td><td><strong>S8〜S12</strong></td><td><strong>周りはa・気持ちはb → 今どちら寄りか → 家族と週50時間 → 目標の中身 → 分かれ道</strong></td></tr><tr><td>14〜18分</td><td>A／B／C（2枚）</td><td>選んだ方に合わせて聞く</td></tr><tr><td>18〜25分</td><td>K1〜K6から選ぶ</td><td>1反あたり・売り先のパイ・手元に残るか・産地で学ぶ・7段の順番（<strong>全部やらない。答えに合わせて3〜4枚</strong>）</td></tr><tr><td>25〜27分</td><td>K7〜K8</td><td>背中を押す・今週やる1つ</td></tr><tr><td>27〜29分</td><td><strong>K9</strong></td><td><strong>質問を受け付ける</strong></td></tr><tr><td>29〜30分</td><td><strong>K10</strong></td><td><strong>感想をもらう（感想フォームの案内）</strong></td></tr></table></div>
+<p>時間が足りない時は、K6 → K5 → K4 の順に飛ばす（Mキーで次のページを選ぶ）。<strong>S8・S9・K3・K9・K10 は飛ばさない。</strong></p>
+<hr class="sep">
+<h2 class="sec">はじめに</h2>
+<h3 class="subsec">S1　東村でパインの就農。aとb、どちらで始めるか。一緒に整理する30分　〔0〜1分〕</h3>
+<p><strong>【聞く】</strong> 池本さん、こんばんは。今日はよろしくお願いします。<strong>池本さんとお呼びすればよろしいでしょうか。</strong>（下のお名前の読みも確かめる）</p>
+<p><strong>【聞く】</strong> 画面を共有させてください。<strong>見えますでしょうか。</strong></p>
+<p><strong>【受け止める】</strong> よかったです。</p>
+<h3 class="subsec">S2　100t農家のイチロウです　〔1〜2分〕</h3>
+<p><strong>【話す】</strong> 今日は僕の話をするわけではなくて、池本さんの条件に合わせて考えるために、立場だけお伝えしました。</p>
+<p>（立場の紹介は短く）</p>
+<h3 class="subsec">S3　先に状況をお聞きして、そのあとで考え方をお渡しします　〔2〜3分〕</h3>
+<p><strong>【話す】</strong> 整理シートを見ました。ここから順番に聞かせていただきます。先に状況をお聞きして、その後で僕の考え方をお渡しします。良さそうだなと思えば使っていただければ大丈夫ですし、ちょっと違うなと思えば、後の感想フォームで書いていただくこともできます。</p>
+<p><strong>【聞く】</strong> <strong>この進め方で大丈夫でしょうか。</strong></p>
+<h2 class="sec">聞く①　きっかけ</h2>
+<h3 class="subsec">S4　どの動画を見て、相談しようと思いましたか　〔3〜5分〕</h3>
+<p><strong>【聞く】</strong> YouTubeからご覧になって、お知りになったんでしょうか。<strong>いつ頃から</strong>見てくださっているか、教えていただければありがたいです。</p>
+<p><strong>【次に聞く】</strong> LINEで「動画は非常に勉強になり、今後のためになる学びがありました」と書いてくださいました。<strong>農業のゲームチェンジの動画の、どこが学びになりましたか。</strong> 覚えている言葉があれば教えてください。</p>
+<p>（ここで出た言葉は、A2「安定→売り先→拡大」や K6 でもう一度使う）</p>
+<h2 class="sec">聞く②　今の条件</h2>
+<h3 class="subsec">S5　書いてくださった言葉から、始めます　〔5〜6分〕</h3>
+<p><strong>【話す】</strong> シートの言葉、読ませてください。「周りからはaのプランを推奨されるが、可能であればbのプランで就農をしたい気持ちがあり、悩んでいる」。aが加工パイン30t以上と青果1t以上、bが青果パインだけで2t以上。そして今日決めたいのが「就農に向けて品種選定をして、次の一手を決めたい」。</p>
+<p><strong>【受け止める】</strong> メリットとデメリットまで、ここまで整理して書いてくださってありがとうございます。</p>
+<p><strong>【確認】</strong> 「品種選定」は、<strong>aかbか（加工か青果か）のこと</strong>で合っていますか。それとも、パインの品種そのものの話も入っていますか。（シートの中身は a・b の比べ。品種名はシートに無い＝こちらから品種名を出さない）</p>
+<h3 class="subsec">S6　パイン・東村・来年9月の植え付けを目指して　〔6〜7分〕</h3>
+<p><strong>【聞く】</strong> 畑は、<strong>どこで・誰に聞いて探していますか。</strong> 3000〜6000坪の幅は、aとbで変わりますか。</p>
+<p><strong>【受け止める】</strong> 「間に合わなければ、焦らずにもう1年探す」と書いてくださった。ここは大事な所です。（K7で返す）</p>
+<p>（資金は「300万円程」＝原文。今日は使い道を決めない）</p>
+<h3 class="subsec">S7　今、パイン農家で、何を学んでいますか　〔7〜8分〕</h3>
+<p><strong>【聞く】</strong> 研修先のパイン農家さんは、<strong>加工と青果、どちらが中心ですか。</strong></p>
+<p><strong>【次に聞く】</strong> どんな作業を任されていますか。研修は、いつまで続けますか。</p>
+<p><strong>【受け止める】</strong> 研修先の方は、aとbについて何と言っていますか。（S8につなぐ）</p>
+<h2 class="sec">★聞く③　aとbの気持ち（今日の芯）</h2>
+<h3 class="subsec">S8　周りはa。でも、気持ちはb。その気持ちは、どこから来ていますか　〔8〜10分〕</h3>
+<p><strong>【聞く】</strong> 周りの方はaを勧めている。でも、池本さんはできればbで始めたい。<strong>その気持ちは、どこから来ていますか。</strong> 正解はありません。池本さんの言葉で聞かせてください。</p>
+<p><strong>【次に聞く】</strong> <strong>aを勧めているのは、どなたですか。</strong> その方は、何を理由にaを勧めていますか。</p>
+<p><strong>【待つ】</strong> すぐに答えが出なくても待つ。<strong>先に答えを言わない。</strong></p>
+<p><strong>【受け止める】</strong> 出てきた言葉をそのまま繰り返す。シートの言葉＝「お客様に直接おいしいパインを届ける農業がしたい」「直販農家になりたい」。否定しない。</p>
+<h3 class="subsec">S9　今、aとb、どちら寄りですか　〔10〜11分〕</h3>
+<p><strong>【聞く】</strong> 今の気持ちで、<strong>aとb、どちら寄りですか。</strong></p>
+<p><strong>【見せる】</strong> 3つの箱（1つに決まらなくてよい）。</p>
+<ul class="pts"><li>1　a 寄り（加工30t以上＋青果1t以上）</li><li>2　b 寄り（青果だけ 2t以上）</li><li>3　まだ決められない</li></ul>
+<p><strong>【受け止める】</strong> 選んだ理由を一言聞く。「<strong>なぜ、そちらだと思われましたか。</strong>」</p>
+<p>（ここで箱を押すと、すぐ A〜C に飛ぶこともできる）</p>
+<h3 class="subsec">S10　ご家族と、週50時間。どんな分担で始めますか　〔11〜12分〕</h3>
+<p><strong>【聞く】</strong> 「家族と」と書いてくださいました。<strong>ご家族は、どなたが・どのくらい</strong>関わる予定ですか。（実際の回＝前の回の方・前の回の方に「家族はどなたがどのように」と聞いた）</p>
+<p><strong>【次に聞く】</strong> 週50時間を、畑と事務にどう分けるイメージですか。</p>
+<p><strong>【次に聞く】</strong> 研修で、<strong>今一番、体にこたえる作業はどんなものでしょうか。</strong>（実際の回＝前の回の方への聞き方）</p>
+<p><strong>【受け止める】</strong> 「体が壊れない範囲で全力」と書いてくださった。その線を大事にしましょう。</p>
+<h3 class="subsec">S11　3年目に売上1000万。そのうち手元に300〜400万　〔12〜13分〕</h3>
+<p><strong>【話す】</strong> 目標の数字、売上と手元（収入）を分けて書いてくださっています。ここ、いつも僕が「売上ですか、手元ですか」とお聞きする所なので、もう分けてあるのは素晴らしいです。</p>
+<p><strong>【聞く】</strong> <strong>この数字は、どこから出しましたか。</strong>（研修先の数字か、本・資料か、自分の計算か）</p>
+<p><strong>【受け止める】</strong> 「厳しいとは思いますが」と書いてくださった。数字は否定しない。</p>
+<h3 class="subsec">S12　今のお答えに合わせて、ここから先を選びます　〔13〜14分〕</h3>
+<p><strong>【話す】</strong> 今のお答えだと、池本さんは「（S9で選んだ方）」ですね。ここからは、そちらに合わせて考えていきましょう。</p>
+<p><strong>【確認】</strong> <strong>これで、合っていますか。</strong></p>
+<p><strong>【動かす】</strong> 箱を押す／数字キーで A〜C へ。</p>
+<ul class="pts"><li>迷っている時 → <strong>C（決めるための材料）を先に</strong>。</li></ul>
+<hr class="sep">
+<h2 class="sec">分かれ道 A　a寄り（加工＋青果で始める）</h2>
+<h3 class="subsec">A1　aの2年間で、何をそろえておきたいですか　〔14〜16分〕</h3>
+<p><strong>【聞く】</strong> シートに「加工用は2年間、全量工場出荷」「直接届けるまで時間を要する」と書いてくださいました。<strong>aで始めるなら、その2年間で、何をそろえておきたいですか。</strong></p>
+<ul class="pts"><li><strong>技術</strong>：青果で出せる品質</li><li><strong>お客さん</strong>：直接届ける相手</li><li><strong>お金</strong>：次に植える分</li></ul>
+<p><strong>【受け止める】</strong> 2年間を「待つ時間」ではなく「準備の時間」にする、という見方ですね。（本人から出た言葉を使う）</p>
+<h3 class="subsec">A2　順番は「安定 → 売り先 → 拡大」　〔16〜18分〕</h3>
+<p><strong>【話す】</strong> 動画でもお話しした順番です。品質や量が安定しないと、出荷量が読めない。出荷量が読めないと売上が読めない。売上が読めないと、売り先を増やすのも、人を入れるのも、広げるのも怖くなります。（ゲームチェンジの動画 [5:55]〜[6:47] の言葉）</p>
+<p><strong>【聞く】</strong> <strong>aは、この3つのどこを先に固める道だと思いますか。</strong></p>
+<p>→ 「次へ」で K1 へ。<strong>K1〜K4では「a（加工＋青果）で、1反あたりいくら手元に残るか」の目で聞く。</strong></p>
+<h2 class="sec">分かれ道 B　b寄り（青果だけで始める）</h2>
+<h3 class="subsec">B1　2t以上の青果、どこに売りますか　〔14〜16分〕</h3>
+<p><strong>【聞く】</strong> シートのデメリットに「販売先がなく、収入が安定しない」と書いてくださいました。<strong>2t以上の青果、今どこに売るイメージですか。</strong></p>
+<ul class="pts"><li>直接のお客さん（今、何人いますか）</li><li>地元の店・直売所（条件を聞いたことは）</li><li>JA・市場（出し方を知っていますか）</li></ul>
+<p><strong>【受け止める】</strong> 出てきた売り先をそのまま言う。</p>
+<h3 class="subsec">B2　売り先が先、苗があと　〔16〜18分〕</h3>
+<p><strong>【話す】</strong> 僕が苗の数を決める時、最初に見るのは種でも苗でも畑でもないんです。売り先です。売り先が決まってから苗の数を決めて、苗の数が決まってから畑の面積を決めます。（フロント動画 [3:17]〜[3:45] の言葉）</p>
+<p><strong>【聞く】</strong> <strong>植える前に、2t以上の行き先は決まりますか。</strong></p>
+<p>→ 「次へ」で K1 へ。<strong>K1〜K4では「売り先が決まった分だけで、目標に届くか」の目で聞く。</strong></p>
+<h2 class="sec">分かれ道 C　まだ決められない</h2>
+<h3 class="subsec">C1　何が分かれば、決められますか　〔14〜16分〕</h3>
+<p><strong>【聞く】</strong> <strong>何が分かれば、aかbか決められそうですか。</strong></p>
+<ul class="pts"><li>生食の売れ方（東村で・誰に・どのくらい）</li><li>加工の条件（2年間の出荷・支援の中身）</li><li>お金の流れ（初期費用と、入金の時期）</li></ul>
+<p><strong>【受け止める】</strong> それが分かる相手は、誰ですか（研修先・JA・工場・役場など、本人の口から出た相手）。</p>
+<h3 class="subsec">C2　広げる前に、撤退ラインを先に決めます　〔16〜18分〕</h3>
+<p><strong>【話す】</strong> 拡大を考える時、僕が最初に決めるのは売上目標じゃありません。撤退ラインです。天候も相場も自分ではコントロールできない。だから、ここまで崩れたらここまで戻す、というラインを先に決めておきます。撤退ラインを決めるのは弱気だからじゃありません。攻めるためです。戻る場所が決まっていると、思い切って広げられます。（フロント動画 [5:04]〜[6:02] の言葉）</p>
+<p><strong>【聞く】</strong> <strong>どこまで崩れたら、どこに戻しますか。</strong> 「間に合わなければもう1年探す」は、もう撤退ラインの考え方ですね。</p>
+<p>→ 「次へ」で K1 へ。</p>
+<hr class="sep">
+<h2 class="sec">後半（共通）＝答えに合わせて選ぶ</h2>
+<h3 class="subsec">K1　3年目に売上1000万。1反あたり、いくらで届くと思いますか？　〔18〜19分〕</h3>
+<p><strong>【聞く】</strong> では質問させてください。<strong>3年目に売上1000万に届くには、1反あたりいくら売れば届くと思いますか。</strong>（実際の回＝前の回の方・前の回の方に同じ聞き方）</p>
+<p><strong>【待つ】</strong> 先に答えを言わない。出てきた数字は否定しない。「計算してなかったです」でもよい。</p>
+<h3 class="subsec">K2　10〜20反で1000万＝1反あたり 約50万〜100万円　〔19〜20分〕</h3>
+<p><strong>【話す】</strong> 1反は300坪です。3000〜6000坪は10〜20反。1000万を10反で割ると1反あたり約100万円、20反なら約50万円です。（本人の回答どうしの割り算だけ：1000万÷10反＝100万／1000万÷20反＝50万）</p>
+<p><strong>【聞く】</strong> <strong>3年目に収穫している面積は、何反の予定ですか。</strong></p>
+<p><strong>【聞かれたら】</strong> パインは「栽培している面積」と「その年に収穫する面積」が違う。県全体では、令和7年は栽培面積643haのうち収穫したのは339ha（予備 X2 の出典）。全部の面積が毎年収穫になるとは限らない、という所だけ伝える。<strong>栽培の年数・収量の数字は資料に入れていない。</strong></p>
+<p><strong>【分かれ道ごとに】</strong> A＝加工と青果、それぞれ何反か／B＝売り先が決まった分の面積で割る／C＝aとbで面積がどう変わるかを並べる。</p>
+<h3 class="subsec">K3　沖縄本島のパインは、出荷の半分近くが加工向けです　〔20〜22分〕</h3>
+<p><strong>【話す】</strong> 作る物・作る量の決め方です。売り先のパイを先に見ます。国の統計で、沖縄県のパインの出荷は令和7年産で5,830トン。そのうち生食向けが4,470トン、加工向けが1,360トン。<strong>沖縄本島だけで見ると、出荷2,560トンのうち、生食1,380トン、加工1,180トン。半分近くが加工向けです。</strong>八重山は、ほとんどが生食向けです。</p>
+<p><strong>【聞く】</strong> <strong>東村の生食パインは、誰が・どこに売っていますか。</strong> 加工の工場は、どのくらい受けていますか。</p>
+<p><strong>【受け止める】</strong> 仲良くなると、売上の感じも教えてくれます。（実際の回＝前の回の方への言葉）</p>
+<p>（単価は資料に入れていない。聞かれても、統計に無い数字は言わない）</p>
+<h3 class="subsec">K4　見ているのは、売上じゃないんです　〔22〜23分〕</h3>
+<p><strong>【話す】</strong> 売り上げももちろん見ます。でも一番見ているのは売り上げじゃないんです。1作で一反あたりいくら手元に残るかです。苗の数も面積もこの数字から逆算します。これから農業を始める人ほど、最初の売上目標を大きくしすぎないでください。最初に知るべきなのは、1作1反でいくら手元に残るかです。（フロント動画 [6:44]〜[7:37] の言葉）</p>
+<p><strong>【聞く】</strong> <strong>a・bそれぞれ、1反あたり手元にいくら残りそうですか。</strong> 研修先で、その数字を聞けそうですか。</p>
+<h3 class="subsec">K5　僕は、土地に合わない人参で始めて、つまずきました　〔23〜24分〕</h3>
+<p><strong>【話す】</strong> 僕の場合は、有機JASの人参の売り先があったから始めたんです。ただ問題は、地域に人参が合っていなかった。どちらかというと粘土なんですね。だから秀品率が悪かった。そこから、地域の作物のキャベツに変えて、師匠に学びました。（実際の回＝前の回の方への話。投資額などの数字は口でも資料でも出さない）</p>
+<p><strong>【話す】</strong> 池本さんは、最初から産地の作物を選んでいます。東村は、パインの産出額で全国2位の村です（予備 X1・X2）。</p>
+<p><strong>【聞く】</strong> <strong>お手本にしたい農家さんはいますか。</strong> 研修先の方はどうですか。</p>
+<h3 class="subsec">K6　僕が歩んできた順番は、7段です　〔24〜25分〕</h3>
+<p><strong>【話す】</strong> 農業のゲームチェンジのロードマップです。1番が需要を把握する、何が売れるかを先に知る。2番目が契約、売り先を先に確保する。3番目が1反で利益が出る構造。4番目が仕組み化。5番目が規模拡大。6番目がライン化、人を使っても崩れない、黒字になる農業。7番目が1000万、2000万、新しい需要のパイへ。（動画「農業で"選ばれる仕組み"を持った人の思考回路を全部見せます」[1199]〜[1297] の言葉）</p>
+<p><strong>【聞く】</strong> <strong>池本さんの10年の計画は、どの段から始まりますか。</strong> aとbで、始まる段は変わりますか。</p>
+<h2 class="sec">締め</h2>
+<h3 class="subsec">K7　研修をしながら、畑探しと10年の計画まで進めています　〔25〜26分〕</h3>
+<p><strong>【話す】</strong> 研修をしながら、畑を探して、10年の数字まで書いて、aとbのメリットとデメリットまで整理して来てくださった。「間に合わなければ、焦らずにもう1年探す」とも書いてくださいました。その落ち着きは大事です。「体が壊れない範囲で全力」。その全力を、選んだ道に向ければいい。</p>
+<h3 class="subsec">K8　今週やる1つを、決めましょう　〔26〜27分〕</h3>
+<p><strong>【聞く】</strong> 今週やる1つは、どれにしますか。</p>
+<ul class="pts"><li>①売り先に聞く（生食・加工、それぞれの売れ方）</li><li>②aとbを数字で並べる（本数・面積・初期費用・入金時期）</li><li>③撤退ラインを決める（どこまで崩れたら戻すか）</li></ul>
+<p><strong>【待つ】</strong> 決めるのは本人。</p>
+<p><strong>【受け止める】</strong> いいと思います。うまくいくと思います。</p>
+<p>（前の回＝前の回の方は感想で「道の駅では何がどれくらいの量売れて…買取をしてくれる機関ではどれだけ…確認する」と書いた＝売り先に聞くのが持ち帰りやすい）</p>
+<h3 class="subsec">K9　聞きたいことを、全部聞いてください　〔27〜29分〕</h3>
+<p><strong>【話す】</strong> というわけで、相談は以上になります。<strong>可能な範囲で全てお答えしますが、質問ありますか。</strong></p>
+<p><strong>【聞く・待つ】</strong> 本人の質問に答える時間。</p>
+<p>★作り方・肥料・薬・単価の数字は、イチロウが話した事だけを記録する。資料には数字を入れていない。</p>
+<h3 class="subsec">K10　最後に、今日の感想を聞かせてください　〔29〜30分〕</h3>
+<p><strong>【話す】</strong> このあと感想フォームが届きます。今日学べたこと、話し終えてみて疑問に残ったこと、聞きそびれたこと、いろんなことを書いてください。書いていただいた内容をもとに、池本さん専用の「次の一手3選」をLINEでお送りします。しっかり見てお送りするので、少しお時間をいただく場合があります。届かなかった時は、LINEにそのまま書いていただいて大丈夫です。</p>
+<p><strong>【閉じる】</strong> 今日はありがとうございました。お会いできてうれしかったです。</p>
+<p>（相談会は一人一回。「また相談会で」とは言わない）</p>
+<hr class="sep">
+<h2 class="sec">予備（聞かれたら見せる）</h2>
+<h3 class="subsec">X1　東村の農業産出額は22.4億円。うちパインが9.1億円</h3>
+<p><strong>【話す】</strong> 国の推計で、東村の農業産出額は22.4億円。そのうち果実が11.1億円で、パインアップルが9.1億円。パインの産出額は全国で2位です。</p>
+<p><strong>【聞く】</strong> 東村のパインは、生食と加工、どちらが多いと聞いていますか。（村ごとの生食・加工の分けは統計に無い＝聞く）</p>
+<h3 class="subsec">X2　パインの産出額は、石垣市・東村が上位2つ</h3>
+<p><strong>【話す】</strong> パインの産出額は、石垣市が11.0億円で1位、東村が9.1億円で2位。名護市1.3億円、国頭村0.7億円と続きます。</p>
+<hr class="sep">
+<h2 class="sec">📊 東村・沖縄県のパイン（事前に調べた物）</h2>
+<div class="note-callout"><p>地域全体の数字＝「どこにパイがあるか」の参考。池本さんがaかbかを決めるのは、池本さん自身が研修先・工場・売り先から聞いた数字で。<br>非公表＝統計で金額が伏せられている（秘匿「x」）もの。推測の数字は入れていない。単価・収量の目安・補助の金額は入れていない。</p></div>
+<h3 class="subsec">① 東村の農業産出額（推計）令和6年 — 農林水産省</h3>
+<p>単位：Excelの「千万円」を億円に直しただけ（224千万円＝22.4億円）。</p>
+<div class="tbl-wrap"><table><tr><th>品目</th><th>産出額</th><th>全国順位</th><th>県内順位</th></tr><tr><td>農業産出額 合計</td><td>22.4億円</td><td>994位</td><td>11位</td></tr><tr><td>果実 計</td><td>11.1億円</td><td>183位</td><td>2位</td></tr><tr><td>パインアップル</td><td>9.1億円</td><td><strong>2位</strong></td><td><strong>2位</strong></td></tr><tr><td>野菜 計</td><td>4.5億円</td><td>880位</td><td>10位</td></tr><tr><td>畜産 計</td><td>5.0億円</td><td>755位</td><td>19位</td></tr><tr><td>うち豚</td><td>5.0億円</td><td>270位</td><td>6位</td></tr><tr><td>花き</td><td>0.6億円</td><td>742位</td><td>18位</td></tr></table></div>
+<p>出典：https://www.maff.go.jp/j/tokei/kouhyou/sityoson_sansyutu/index.html （令和6年 詳細品目別Excel：https://www.maff.go.jp/j/tokei/kouhyou/sityoson_sansyutu/attach/xls/index-25.xlsx ）</p>
+<p>確かめ方：2026-11-30 にページから表を落とし直し、手元の表（<code>C:\Users\carot\Documents\Codex\2026-09-11\tsumugi-route-persistence-2026-09-11\work\r6_municipal_detail.xlsx</code>）と、沖縄県のパインの全市町村・東村の主な行を両方で引いて、すべて同じ数字なのを見た（<code>work\pine.txt</code>）。</p>
+<h3 class="subsec">② パインアップルの産出額・市町村別 令和6年 — 農林水産省（同じ表）</h3>
+<div class="tbl-wrap"><table><tr><th>市町村</th><th>産出額</th><th>順位（全国＝県内）</th></tr><tr><td>石垣市</td><td>11.0億円</td><td>1位</td></tr><tr><td>東村</td><td>9.1億円</td><td>2位</td></tr><tr><td>竹富町</td><td>非公表</td><td>3位</td></tr><tr><td>名護市</td><td>1.3億円</td><td>4位</td></tr><tr><td>国頭村</td><td>0.7億円</td><td>5位</td></tr><tr><td>宜野座村</td><td>0.4億円</td><td>6位</td></tr><tr><td>今帰仁村</td><td>0.3億円</td><td>7位</td></tr><tr><td>本部町</td><td>0.3億円</td><td>8位</td></tr><tr><td>金武町</td><td>非公表</td><td>9位</td></tr><tr><td>宮古島市</td><td>非公表</td><td>10位</td></tr></table></div>
+<h3 class="subsec">③ 沖縄県のパインアップル 令和7年産（概数）— 農林水産省 作物統計調査（令和8年8月28日公表）</h3>
+<div class="tbl-wrap"><table><tr><th>区分</th><th>栽培面積</th><th>収穫面積</th><th>10a当たり収量</th><th>収穫量</th><th>出荷量</th><th>生食向け</th><th>加工向け</th></tr><tr><td>沖縄県</td><td>643ha</td><td>339ha</td><td>1,780kg</td><td>6,030t</td><td>5,830t</td><td>4,470t（77%）</td><td>1,360t（23%）</td></tr><tr><td>うち沖縄本島</td><td>…</td><td>206ha</td><td>1,260kg</td><td>2,600t</td><td>2,560t</td><td>1,380t</td><td>1,180t</td></tr><tr><td>八重山</td><td>…</td><td>131ha</td><td>2,570kg</td><td>3,370t</td><td>3,240t</td><td>3,050t</td><td>184t</td></tr></table></div>
+<ul class="pts"><li>県の概要の文：「10ａ当たり収量は1,780kgで、前年産を390kg（18％）下回った。これは、令和７年１月から４月までの低温の影響により生育が抑制され小玉傾向となったことや鳥獣被害が多かったこと等による。」</li><li>沖縄本島の生食54%・加工46%は、表の数字の割り算（1,380÷2,560／1,180÷2,560）。</li><li>前年（令和6年産）の県計：栽培面積619ha・収穫面積327ha・収穫量7,100t・出荷量6,890t（同じ資料の累年データ）。</li><li>出典：https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/sakkyou_kazyu/pdf/shukaku_pineapp_25.pdf （統計表：https://www.e-stat.go.jp/stat-search/files/data?sinfid=000040475794&amp;ext=xls ）。PDFを2026-11-30に落とし、表の部分は画像にして目で数字を読み合わせた。</li><li><strong>10a当たり収量はスライドに出していない</strong>（栽培の数字を足さない決まり）。聞かれた時だけ、この表を読む。</li></ul>
+<h3 class="subsec">調べても無かった物（＝当日聞く）</h3>
+<ul class="pts"><li>東村だけの生食・加工の分け（市町村別の統計に無い）</li><li>加工用パインの「2年間全量工場出荷」「畑を開ける費用や植え付けのサポート」の中身（シートの言葉だけ。公的資料では確かめていない）</li><li>単価（生食・加工）は調べていない（資料に入れない決まり）</li></ul>
+<hr class="sep">
+<h2 class="sec">相談直後に残す事</h2>
+<ul class="pts"><li>S8 で池本さんが言った「bの気持ちがどこから来ているか」（言葉そのまま）と、aを勧めている人・理由</li><li>S9 で選んだ方（A〜C）と、その理由</li><li>ご家族の関わり方・週50時間の分け方・体にこたえる作業</li><li>目標の数字の出どころ（S11）</li><li>3年目に収穫する面積（K2）・1反あたり手元に残る額の見立て（K4）</li><li>東村の生食の売り先・加工の受け入れ（K3）</li><li>お手本にしたい農家（K5）・10年計画の始まりの段（K6）</li><li>今週やる1つ・質問の中身（K9）</li><li>録音＝プラウド</li></ul>
+<hr class="sep">
+<div class="notes-fold"><details class="notes">
+<summary>📕 発表者ノート（自分用・池本さんに見せない）</summary><div class="notes-body">
+<h3 class="subsec">書く線（守った事）</h3>
+<ul class="pts"><li>「個別相談」と書かない（農業相談会）。Zoomと書かない（Google Meet）。</li><li>相談会は一人一回。「また相談会で」は言わない。次は感想フォーム → 次の一手3選（LINE）。</li><li>表の数字は公的資料と、池本さん本人の回答と、その割り算だけ（1000万÷10〜20反）。イチロウが口で言っただけの数字は資料に使っていない。</li><li>栽培・農薬・単価・補助の数字は足していない。品種名も出していない（シートに無い）。</li><li>aかbか、こちらから「こっちにしましょう」とは書いていない。選ぶのは本人。</li><li>過去の相談者の名前はスライドに出していない（この台本の中だけ）。</li></ul>
+<h3 class="subsec">イチロウの実際の言葉（台本に入れた所）</h3>
+<ul class="pts"><li>録音の書き起こしから（前の回の方の台本の発表者ノートから引き継ぎ・聞き違いは直してある）：</li><li>進め方「先に状況をお聞きして、その後で僕の考え方をお渡しします…この進め方で大丈夫でしょうか」（9/30・10/1・10/26）</li><li>「家族はどなたがどのように」（9/30・10/1）／「今一番体にこたえる作業でいうとどんなものでしょうか」（10/1 [00:13:47]）</li><li>「この500万はですね、売上ですかそれとも手元ですか」（9/30）／「1反あたりいくら売っていけば届くと思いますか」（9/30 [00:29:57]・10/26）</li><li>「僕の場合は有機JASの人参の売り先があったから始めたんですけども、ただ問題としては地域に人参が合ってなかったんですよ。どちらかというと粘土なんですよね。だから秀品率が悪…」（9/30 [01:03:10]）</li><li>「仲良くなると売上感とかも教えてくれるので」（9/30 [01:04:15]）</li><li>締め「相談は以上になりますが、可能な範囲で全てお答えしますが、質問ありますか」（10/26）</li><li>動画の言葉（ナレッジプロ・本人の発言そのまま）：</li><li>「安定 → 売り先 → 拡大」：<code>knowledge/ichiro-douga-hatsugen/game-change-nogyo.md</code> [5:55]〜[6:47]（池本さんが見た『農業のゲームチェンジ』33分38秒）</li><li>「売り先が決まってから苗の数を決めます。苗の数が決まってから畑の面積を決めます」「撤退ラインです…戻る場所が決まっていると思い切って広げられます」「1作で一反あたりいくら手元に残るかです」「これから農業を始める人、副業でやる人ほど、最初の売上目標を大きくしすぎないでください」：<code>knowledge/ichiro-douga-hatsugen/20260701_game_change_front.md</code> [3:17]〜[7:37]</li><li>ロードマップ7段：<code>部署_YouTube動画/knowledge/douga_kotoba_db/gjgsysiGm1g.txt</code> [1199.51]〜[1297.97]（「農業って一旦300坪なんですけども」＝1反300坪の言葉もここ [1218]）</li></ul>
+<h3 class="subsec">元にした実物</h3>
+<ul class="pts"><li>型＝グロックの前の回の方の回（<code>C:\Users\carot\Desktop\前の回の方_相談会_1118\</code>：index.html・台本.md・見立て.md）。スライドの見た目・操作の部分は1字も変えず、枚の中身だけ差し替えた。</li><li>池本さんの事実＝UTAGE（読むだけ）：予約（農業相談会・B／JnhD1evEz0bx）、相談前シート（B86｜相談前シート提出）、3問の答え、1対1トーク。</li><li>似た相談者＝<code>部署_個別相談\soudankai-kakari\db\kiroku\</code>（9/30・9/01・8/20の事前シートと感想）、<code>部署_個別相談\outputs\2026-11-19_zeroichi_bunseki\report.md</code>（未経験のゼロイチの分析）。</li></ul>
+</div></details></div>
+<p>農業相談会 準備資料（非公開・関係者のみ）</p>
+<p class="privacy">個別相談 面談準備資料（非公開・関係者のみ）</p>
+</div>
+</body>
+</html>
