@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嘉数幸美さん 農業相談会</title>
+<style>
+:root{--green:#1b5e20;--green2:#2e7d32;--ink:#12200f;--paper:#f6f8f3;--gold:#b8892b;--line:#dfe6d8;--sage:#5f7f57;--brown:#7a5a2f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0e1410;font-family:"Yu Gothic",Meiryo,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:1600px;height:900px;flex:0 0 auto;padding:78px 96px;position:relative;overflow:hidden;flex-direction:column;justify-content:center;background:var(--paper);border-top:14px solid var(--green)}
+.slide.active{display:flex}
+.cover{border-top:16px solid var(--green);background:linear-gradient(100deg,#f7faf4,#eef4e8)}
+.heart{background:linear-gradient(100deg,#fffaf0,#f6f0e1);border-top-color:var(--gold)}
+.pid{position:absolute;top:26px;right:40px;font-size:26px;font-weight:800;color:#8a9a84;letter-spacing:.06em}
+.kicker{font-size:40px;line-height:1.2;letter-spacing:.1em;color:var(--green2);font-weight:800;margin-bottom:30px}
+.heart .kicker{color:var(--brown)}
+h1{font-size:86px;line-height:1.25;color:var(--green);font-weight:900;letter-spacing:.01em;max-width:15em;word-break:auto-phrase;text-wrap:balance}
+.cover h1{font-size:80px;max-width:17em}
+.compact{padding-top:56px;padding-bottom:64px}.compact h1{font-size:70px;line-height:1.22;max-width:19em}
+.sub{font-size:50px;line-height:1.45;font-weight:700;max-width:26em;margin-top:38px;word-break:auto-phrase;text-wrap:balance}
+.sub.small{font-size:40px;max-width:40ch}
+.quote{font-size:58px;line-height:1.45;font-weight:850;color:var(--green);background:#fff;border-left:13px solid var(--gold);padding:30px 44px;margin-top:36px;max-width:32ch;box-shadow:0 8px 28px rgba(30,60,25,.10);word-break:auto-phrase;text-wrap:balance}
+.cards{display:grid;gap:28px;margin-top:44px;width:100%}
+.cards.c2{grid-template-columns:1fr 1fr}.cards.c3{grid-template-columns:1fr 1fr 1fr}.cards.c4{grid-template-columns:1fr 1fr}
+.card{position:relative;background:#fff;border-radius:18px;padding:34px 34px 30px 112px;box-shadow:0 8px 24px rgba(30,60,25,.13);border-top:12px solid var(--green2);min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.cards .card:nth-child(2){border-top-color:var(--brown)}.cards .card:nth-child(3){border-top-color:var(--sage)}.cards .card:nth-child(4){border-top-color:var(--gold)}
+.card .no{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:66px;height:66px;border-radius:50%;background:var(--gold);color:#fff;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.card strong{display:block;font-size:48px;line-height:1.25;font-weight:900;color:var(--green);word-break:auto-phrase}
+.card span{display:block;font-size:32px;line-height:1.35;font-weight:700;color:#4b5a47;margin-top:10px}
+.card.go{cursor:pointer}.card.go:hover{outline:6px solid var(--gold)}
+.card.go::after{content:"→";position:absolute;right:26px;bottom:18px;font-size:40px;color:var(--gold);font-weight:900}
+.steps{display:flex;align-items:center;gap:22px;margin-top:52px;width:100%}
+.step{flex:1;text-align:center;background:#fff;border-top:12px solid var(--green2);border-radius:18px;padding:30px 16px;font-size:46px;line-height:1.25;font-weight:900;color:var(--green);box-shadow:0 8px 24px rgba(30,60,25,.13)}
+.steps.s5 .step{font-size:38px;padding:28px 10px}
+.arrow{font-size:58px;color:var(--gold);font-weight:900}
+.ask{display:inline-block;width:max-content;max-width:100%;background:var(--green);color:#fff;border-radius:16px;padding:20px 40px;font-size:44px;font-weight:850;margin-top:44px;line-height:1.35}
+.ask::before{content:"Q ";color:#f3d27a}
+.tag{display:inline-block;width:max-content;background:var(--green);color:white;border-radius:999px;padding:16px 42px;font-size:40px;font-weight:800;margin-top:46px}
+.tbl{border-collapse:collapse;margin-top:34px;width:100%;background:#fff;box-shadow:0 8px 28px rgba(30,60,25,.10);font-size:40px}
+.tbl th{background:var(--green);color:#fff;font-weight:850;padding:14px 26px;text-align:left}
+.tbl td{border-top:3px solid var(--line);padding:12px 26px;font-weight:750;line-height:1.3}
+.tbl td:first-child{color:var(--green)}
+.tbl.sm{font-size:32px}.tbl.sm th,.tbl.sm td{padding:9px 20px}
+.src{font-size:24px;color:#556052;margin-top:16px;font-weight:600;line-height:1.4}
+#controls{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5;opacity:0;transition:opacity .18s}
+body.controls-visible #controls,#controls:focus-within{opacity:1}
+#controls button{border:1px solid #ffffff50;border-radius:8px;background:#172219ed;color:#fff;font:600 16px Meiryo,sans-serif;padding:10px 16px;cursor:pointer}
+#controls button:disabled{opacity:.35;cursor:default}
+#menu{display:none;position:fixed;inset:0;background:#0e1410f2;z-index:10;overflow:auto;padding:30px 40px;color:#fff;font-family:Meiryo,sans-serif}
+#menu.open{display:block}
+#menu h2{font-size:22px;margin:18px 0 8px;color:#f3d27a}
+#menu button{display:block;width:100%;text-align:left;background:#1d2a20;border:1px solid #ffffff22;color:#fff;font:600 17px Meiryo,sans-serif;padding:9px 14px;margin:3px 0;border-radius:6px;cursor:pointer}
+#menu button:hover{background:#2e4a33}
+#menu .hint{font-size:15px;color:#c7d3c4}
+@media print{html,body{height:auto;overflow:visible;background:white}.slide{display:flex!important;zoom:1!important;break-after:page;page-break-after:always}#stage{position:static;display:block}#controls,#menu{display:none!important}@page{size:1600px 900px;margin:0}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+/* id＝台本の見出しと同じ番号。g＝目次の分け方。nx＝「次へ」で飛ぶ先。cards の3つ目＝押すと飛ぶ先 */
+const S=[
+{"id": "S1", "g": "はじめに", "cls": "cover", "k": "農業相談会", "h": "虫を減らして、<br>1人でも続けて出荷できる畑を<br>一緒に考える時間", "tag": "嘉数 幸美さん"},
+{"id": "S2", "g": "はじめに", "k": "100t農家のイチロウ", "h": "今日は、嘉数さんの条件に<br>合わせて考えます", "cards": [["全部やってきました", "自然農・有機JAS・慣行農法"], ["今の働き方", "1日5時間で、年間100トン"]], "cc": "c2"},
+{"id": "S3", "g": "はじめに", "k": "今日の進め方", "h": "先にお話を聞いて、<br>それから考え方をお渡しします", "steps": ["状況を<br>お聞きします", "考え方を<br>お渡しします", "良さそうなら<br>使ってください"], "stepsCls": "s5", "sub": "ちょっと違うな、と思ったら、終わりの感想に書いてください。", "subCls": "small", "ask": "この進め方で大丈夫でしょうか"},
+{"id": "S4", "g": "聞く① きっかけ", "cls": "heart", "k": "イチロウとのこれまで", "h": "どの動画を見て、<br>相談しようと思いましたか", "cards": [["どの動画から", "いつ頃から見ていますか"], ["印象に残った部分", "覚えている所はありますか"]], "cc": "c2"},
+{"id": "S5", "g": "聞く② シート", "cls": "compact", "k": "シートの言葉", "h": "書いてくださった言葉から、始めます", "quote": "「虫被害をなくしたい<br>1人でも無理なく作れて、続けて野菜を出荷できるようにしたい。<br>ハウスを完成させる」", "sub": "いちばん頭を抱えていること＝<b>虫被害、カラス</b>", "subCls": "small", "ask": "今年は、どうでしたか"},
+{"id": "S6", "g": "聞く② シート", "cls": "compact", "k": "今の畑", "h": "今の畑を、一緒に確認させてください", "table": {"head": ["項目", "嘉数さんの回答"], "rows": [["育てている物", "ジャガイモ・島らっきょ・玉ねぎ・キャベツ・紅心大根・白菜"], ["今、出している物", "キャベツ"], ["育てたい物", "落花生"], ["畑", "700坪・250坪・200坪の三ヶ所（合わせて約3.8反）"], ["1年後", "ハウスで野菜作りが出来てる状態"]], "cls": "sm"}, "ask": "この受け止め方で、合っていますか"},
+{"id": "S7", "g": "調べてきたこと", "cls": "compact", "k": "調べてきたこと", "h": "八重瀬町の農業には、<br>21.2億円のパイがあります", "table": {"head": ["八重瀬町（令和6年）", "産出額", "県内の順位"], "rows": [["農業産出額 合計", "21.2億円", "12位"], ["野菜 計", "7.4億円", "8位"], ["うち ピーマン", "4.2億円", "1位"], ["うち キャベツ", "0.4億円", "7位"], ["うち レタス", "0.3億円", "3位"]], "cls": "sm"}, "src": "出典：農林水産省「市町村別農業産出額（推計）」令和6年（千万円の値を億円に直しただけ）"},
+{"id": "S8", "g": "調べてきたこと", "cls": "heart compact", "k": "その中で、野菜", "h": "八重瀬町は、<br>野菜で7.4億円の町です", "cards": [["県内1位の野菜がある", "ピーマン 4.2億円"], ["キャベツも、県内7位", "0.4億円"]], "cc": "c2", "sub": "嘉数さんの畑は、<b>野菜が売れている町の中にあります。</b>", "subCls": "small", "src": "出典：農林水産省「市町村別農業産出額（推計）」令和6年（千万円の値を億円に直しただけ）"},
+{"id": "S9", "g": "聞く③ もう少しだけ", "cls": "compact", "k": "もう少しだけ、教えてください", "h": "シートに無かった所を、お聞きします", "cards": [["売り先", "キャベツは、どこへ<br>出していますか"], ["虫とカラス", "どの作物が、<br>やられましたか"], ["ハウスの資材", "大きさと、<br>建てたい畑は"]], "cc": "c3"},
+{"id": "S10", "g": "3つの答え", "k": "いちばん知りたいこと", "h": "先に答えを出したいのは、<br>どれですか", "cards": [["虫とカラス", "被害を減らす", "A1"], ["1人で続ける", "無理なく出荷する", "B1"], ["ハウス", "完成させる", "C1"]], "cc": "c3", "ask": "いちばん困っているのは、3つの畑のどこですか"},
+{"id": "A1", "g": "答え① 虫", "cls": "compact", "k": "答え①　虫", "h": "虫は、出る前に。<br>畑のまわりから減らします", "cards": [["畑のまわり", "草を伸ばさず、<br>風通しを良く"], ["出る前に", "出るのを予測して<br>先に動く"], ["畑の中", "虫の数そのものを<br>減らす"]], "cc": "c3", "ask": "畑のまわりの草は、今どのくらいですか"},
+{"id": "A2", "g": "答え① 虫", "cls": "compact", "k": "答え①　カラス", "h": "鳥には、ネットと、<br>まわりの木と草", "cards": [["ネット", "たるませず、<br>ピンと張る"], ["まわりの木", "止まる所を、<br>切れる範囲で減らす"], ["まわりの草", "ネットに絡む前に<br>片づける"]], "cc": "c3", "sub": "イチロウの畑の、<b>ヒヨドリの話です。</b>カラスは、様子を聞いて考えます。", "subCls": "small", "ask": "カラスは、いつ、何を食べに来ますか"},
+{"id": "B1", "g": "答え② 1人で続ける", "cls": "compact", "k": "答え②　1人で続ける", "h": "1人で続けるなら、<br>手を広げすぎない", "cards": [["作物をしぼる", "多いほど、<br>手が分かれる"], ["畑をしぼる", "全部使わず、<br>小さく始める"], ["記録をつける", "来年が<br>読めるようになる"]], "cc": "c3", "ask": "1日のうち、畑に出られるのは何時間ですか"},
+{"id": "C1", "g": "答え③ ハウス", "cls": "compact", "k": "答え③　ハウス", "h": "ハウスは、<br>順番が命", "steps": ["水を<br>確かめる", "お金をかけず<br>小さく始める", "売れると<br>分かる", "広げる"], "stepsCls": "s5", "sub": "大きな投資は、先にしない。<b>小さく始めて、広げます。</b>", "subCls": "small", "ask": "建てたい畑に、水は来ていますか"},
+{"id": "D1", "g": "畑の使い方", "cls": "compact", "k": "畑は三ヶ所", "h": "どの畑から、始めますか", "cards": [["700坪", "約2.3反"], ["250坪", "約0.8反"], ["200坪", "約0.7反"]], "cc": "c3", "sub": "合わせて1150坪。<b>全部を一度に、でなくて大丈夫です。</b>", "subCls": "small", "ask": "いちばん通いやすいのは、どこですか"},
+{"id": "D2", "g": "畑の使い方", "cls": "compact", "k": "育てたい、落花生", "h": "落花生は、<br>まず小さく試します", "cards": [["小さく", "失敗してもいい、<br>と思える広さ"], ["日付を書く", "種をまいた日、<br>採れた日"], ["先に聞く", "どこで、<br>いくら売れているか"]], "cc": "c3", "ask": "落花生を育てたいと思ったのは、どうしてですか"},
+{"id": "E1", "g": "目標", "cls": "compact", "k": "目標", "h": "手元に、いくら残したいですか", "quote": "「ちゃんとお手伝いした人に賃金が払えて、手元に残る金額を稼ぎたいです。」", "ask": "ざっくりで、いくらくらいですか"},
+{"id": "E2", "g": "目標", "cls": "compact", "k": "目標との距離", "h": "1反あたりに直すと、<br>やることが見えます", "table": {"head": ["1年で手元に残すなら", "約3.8反を全部使った時の、1反あたり"], "rows": [["100万円", "約26万円"], ["200万円", "約52万円"], ["300万円", "約78万円"]]}, "src": "計算の例です（1150坪÷300坪＝約3.8反で割っただけ）。お聞きした金額で、計算し直します。", "ask": "どれに、いちばん近いですか"},
+{"id": "E3", "g": "目標", "k": "イチロウの考え方", "h": "見ているのは、売上じゃないんです", "quote": "1作で、1反あたり いくら手元に残るか", "ask": "キャベツは、手元にいくら残りそうですか"},
+{"id": "E4", "g": "目標", "k": "「お手伝いした人に賃金」に向けて", "h": "45分働いて、15分休憩。<br>人が動けるのは、段取りです", "quote": "誰を、どの順に、どこへ置くか", "ask": "どの作業を、手伝ってもらいたいですか"},
+{"id": "P1", "g": "★売り先のパイ", "cls": "heart compact", "k": "いちばんお伝えしたいこと", "h": "まず、売り先のパイを見ます", "cards": [["今の出し先", "1年で、何が、いくら売れているか"], ["町のJA・直売所", "野菜ごとに、いくら売れているか"]], "cc": "c2", "sub": "その中に、<b>自分がどれだけ入れるか。</b>ここが合うと、作った分がお金になります。", "subCls": "small", "ask": "出し先の全体の売上を、聞いたことはありますか"},
+{"id": "P2", "g": "★売り先のパイ", "cls": "heart compact", "k": "シートの作物は、7つ", "h": "減らす物を決めると、<br>柱が伸びます", "cards": [["柱にする", "いちばん売れている物"], ["減らす・やめる", "空いた手を、柱へ"]], "cc": "c2", "sub": "僕も、作る物を<b>少しずつ減らして</b>、キャベツに力を寄せていきました。", "subCls": "small"},
+{"id": "F1", "g": "締め", "cls": "heart compact", "k": "今週やる1つ", "h": "まず、パイを見つける", "quote": "キャベツの出し先で聞く。<br>「1年で、何がいくら売れていますか」", "sub": "落花生と島らっきょも、<b>いくら売れているか</b>を、一緒に聞いてみてください。", "subCls": "small", "ask": "いつ行けそうですか"},
+{"id": "F2", "g": "締め", "k": "質問の時間", "h": "聞きたいことが残っていれば、<br>全部聞いてください", "sub": "答えられる範囲で、全部お答えします。"},
+{"id": "F3", "g": "締め", "k": "これから", "h": "進めていく中で、<br>どこで止まりそうですか", "ask": "困った時に、相談できる方はいますか"},
+{"id": "F4", "g": "締め", "k": "感想フォーム", "h": "最後に、今日の感想を聞かせてください", "sub": "感想フォームをお送りします。書いてくださった内容をもとに、嘉数さん専用の「次の一手3選」をお送りします。", "subCls": "small", "end": true},
+{"id": "Y1", "g": "予備（聞かれたら見せる）", "cls": "compact", "k": "予備　防虫ネット", "h": "ネットをしても、<br>虫が出る理由", "cards": [["ネットに産む", "ガが止まって、内側に卵を産む"], ["土の中にいる", "植える前から、いる虫もいる"]], "cc": "c2", "sub": "ネットで、卵は減ります。<br><b>出る前の予防と、組み合わせます。</b>", "subCls": "small", "nx": "S10"},
+{"id": "Y2", "g": "予備（聞かれたら見せる）", "cls": "compact", "k": "予備　鳥のネット", "h": "食べられやすいのは、<br>ネットの端です", "cards": [["たるみ", "鳥が乗ると、<br>葉に届く"], ["端と角", "作物から離して<br>すき間をつくる"], ["木のそば", "鳥が止まるので<br>やられやすい"]], "cc": "c3", "src": "イチロウの畑の、キャベツとヒヨドリの場合です。", "nx": "S10"},
+{"id": "Y3", "g": "予備（聞かれたら見せる）", "cls": "compact", "k": "予備　ハウスのビニール", "h": "ビニールは、<br>いつか張り替えます", "cards": [["台風の被害を受けると", "2年ぐらい"], ["長く持って", "5年ぐらい"]], "cc": "c2", "src": "イチロウの地域（愛知県）の場合です。", "ask": "まわりのハウスは、何年くらい持っていますか", "nx": "S10"},
+{"id": "Y4", "g": "予備（聞かれたら見せる）", "cls": "compact", "k": "予備　八重瀬町で売れている物", "h": "野菜のほかにも、<br>柱があります", "table": {"head": ["八重瀬町（令和6年）", "産出額", "県内の順位"], "rows": [["ピーマン", "4.2億円", "1位"], ["乳用牛", "3.5億円", "2位"], ["花", "3.4億円", "5位"], ["さとうきび", "2.3億円", "13位"]], "cls": "sm"}, "src": "出典：農林水産省「市町村別農業産出額（推計）」令和6年（千万円の値を億円に直しただけ）", "nx": "S10"}
+];
+const stage=document.getElementById('stage');const idx={};
+S.forEach((s,i)=>{idx[s.id]=i;const d=document.createElement('section');d.className='slide '+(s.cls||'');let x=`<div class="pid">${s.id}</div>`;if(s.k)x+=`<div class="kicker">${s.k}</div>`;x+=`<h1>${s.h}</h1>`;if(s.quote)x+=`<div class="quote">${s.quote}</div>`;if(s.sub)x+=`<div class="sub ${s.subCls||''}">${s.sub}</div>`;if(s.table)x+=`<table class="tbl ${s.table.cls||''}"><tr>${s.table.head.map(v=>`<th>${v}</th>`).join('')}</tr>${s.table.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;if(s.src)x+=`<div class="src">${s.src}</div>`;if(s.cards)x+=`<div class="cards ${s.cc||''}">`+s.cards.map((v,n)=>`<div class="card${v[2]?' go':''}"${v[2]?` data-go="${v[2]}"`:''}><div class="no">${n+1}</div><strong>${v[0]}</strong>${v[1]?`<span>${v[1]}</span>`:''}</div>`).join('')+'</div>';if(s.steps)x+=`<div class="steps ${s.stepsCls||''}">`+s.steps.map((v,n)=>`${n?'<div class="arrow">→</div>':''}<div class="step">${v}</div>`).join('')+'</div>';if(s.ask)x+=`<div class="ask">${s.ask}</div>`;if(s.tag)x+=`<div class="tag">${s.tag}</div>`;d.innerHTML=x;stage.appendChild(d)});
+let cur=0;const hist=[];const slides=[...document.querySelectorAll('.slide')];
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===cur));location.hash=S[cur].id;updateButtons()}
+function go(id){if(id in idx){hist.push(cur);show(idx[id])}}
+function next(){const s=S[cur];if(s.end)return;if(s.nx)go(s.nx);else if(cur<slides.length-1){hist.push(cur);show(cur+1)}}
+function prev(){if(hist.length)show(hist.pop());else show(cur-1)}
+document.addEventListener('keydown',e=>{if(menu.classList.contains('open')){if(e.key==='Escape'||e.key==='m')toggleMenu();return}
+ if(['ArrowRight',' ','PageDown','Enter'].includes(e.key))next();if(['ArrowLeft','PageUp','Backspace'].includes(e.key))prev();if(e.key==='Home')show(0);if(e.key==='m'||e.key==='M')toggleMenu();
+ if(['1','2','3','4'].includes(e.key)){const c=slides[cur].querySelectorAll('[data-go]')[+e.key-1];if(c)go(c.dataset.go)}});
+stage.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c){go(c.dataset.go);return}next()});
+function fit(){const z=Math.min(innerWidth/1600,innerHeight/900);slides.forEach(s=>s.style.zoom=z)}addEventListener('resize',fit);
+</script>
+<div id="menu"><div class="hint">ページを選ぶ（M キーで開く・閉じる）。答えに合わせて、見せるページを押してください。</div><div id="menuList"></div></div>
+<nav id="controls"><button id="previous">前へ</button><button id="next">次へ</button><button id="menuBtn">ページを選ぶ</button><button id="fullscreen">全画面</button></nav>
+<script>
+const menu=document.getElementById('menu'),menuList=document.getElementById('menuList');let lastG='';
+S.forEach(s=>{if(s.g!==lastG){const h=document.createElement('h2');h.textContent=s.g;menuList.appendChild(h);lastG=s.g}const b=document.createElement('button');b.textContent=`${s.id}　${s.h.replace(/<[^>]+>/g,'')}`;b.onclick=()=>{toggleMenu();go(s.id)};menuList.appendChild(b)});
+function toggleMenu(){menu.classList.toggle('open')}
+const previousButton=document.getElementById('previous'),nextButton=document.getElementById('next'),fullscreenButton=document.getElementById('fullscreen');
+function updateButtons(){if(!previousButton)return;previousButton.disabled=cur===0&&!hist.length;nextButton.disabled=!!S[cur].end||(cur===slides.length-1&&!S[cur].nx)}
+previousButton.onclick=prev;nextButton.onclick=next;document.getElementById('menuBtn').onclick=toggleMenu;
+fullscreenButton.onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
+document.addEventListener('fullscreenchange',()=>fullscreenButton.textContent=document.fullscreenElement?'全画面を終了':'全画面');
+let controlsTimer;function revealControls(){document.body.classList.add('controls-visible');clearTimeout(controlsTimer);controlsTimer=setTimeout(()=>document.body.classList.remove('controls-visible'),2000)}
+document.addEventListener('pointermove',revealControls);document.addEventListener('focusin',revealControls);
+const h0=(location.hash||'').slice(1);show(h0 in idx?idx[h0]:0);fit();revealControls();
+</script></body>
+</html>
